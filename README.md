@@ -1,4 +1,4 @@
-# All In One Calculator
+# Alinonecalculator
 
 A plain HTML, CSS and JavaScript website. No build step or package installation is needed.
 
@@ -26,7 +26,7 @@ Open `index.html` in a browser, or serve this folder with any local static serve
 - [ ] Replace every `https://your-domain.com` placeholder in `sitemap.xml` and `robots.txt` with that exact HTTPS domain.
 - [ ] Check that every public page is listed in `sitemap.xml`; do not list `404.html`.
 - [ ] Review `privacy.html` and `terms.html` against the real site, hosting provider, contact form, and any advertising or analytics. They are templates, not legal advice.
-- [ ] Confirm the contact email in `contact.html` and `CONTACT_EMAIL` in `assets/site.js` is `alinakhan45610@gmail.com`.
+- [ ] Confirm the contact email in `contact.html` and `CONTACT_EMAIL` in `assets/site.js` is `alinonecalculator@gmail.com`.
 - [ ] In Web3Forms, configure and verify the destination inbox for the access key in `assets/site.js`. The email address in this code only controls the `mailto:` fallback; it does not change the provider's destination.
 - [ ] After deployment, submit the contact form from a normal browser. Check the Web3Forms dashboard and the destination inbox's spam folder. A success message means the provider accepted the submission; check provider delivery status if the email is missing.
 - [ ] Check page titles, descriptions, links, and spelling. The site currently offers a GPA calculator, not a CGPA or tax calculator; avoid advertising unavailable tools.

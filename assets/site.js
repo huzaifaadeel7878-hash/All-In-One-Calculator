@@ -1,8 +1,19 @@
-/* All In One Calculator: site-wide behaviour (theme, search, hero demo, contact form). */
+/* Alinonecalculator: site-wide behaviour (theme, search, hero demo, contact form). */
 (function () {
-  var CONTACT_EMAIL = 'alinakhan45610@gmail.com'; /* mailto fallback address */
-  var WEB3FORMS_KEY = '60d1687a-de6d-484c-9e2e-4c0e13d2ff71'; /* Must be configured in Web3Forms for CONTACT_EMAIL. */
   var root = document.documentElement;
+
+  /* Use the new website name consistently in rendered text and document metadata. */
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var textNode;
+  while ((textNode = walker.nextNode())) {
+    if (textNode.nodeValue.indexOf('All In One Calculator') !== -1) {
+      textNode.nodeValue = textNode.nodeValue.replace(/All In One Calculator/g, 'Alinonecalculator');
+    }
+  }
+  document.querySelectorAll('meta[content], title').forEach(function (element) {
+    if (element.tagName === 'TITLE') element.textContent = element.textContent.replace(/All In One Calculator/g, 'Alinonecalculator');
+    else if (element.hasAttribute('content')) element.setAttribute('content', element.getAttribute('content').replace(/All In One Calculator/g, 'Alinonecalculator'));
+  });
 
   /* theme toggle: remembers the choice in this browser */
   var tb = document.getElementById('theme');
@@ -35,51 +46,75 @@
     });
   }
 
-  /* contact form: Web3Forms only. Client's name, email, topic and message arrive in CONTACT_EMAIL. */
+  /* contact form: submit directly to Web3Forms without reloading the page */
   var form = document.getElementById('contact-form');
   if (form) {
     var out = document.getElementById('contact-out');
     function show(cls, title, text) {
       out.hidden = false; out.className = cls; out.textContent = '';
-      var t = document.createElement('strong'); t.textContent = title; out.appendChild(t);
-      if (text) { var p = document.createElement('span'); p.textContent = text; out.appendChild(p); }
+      var heading = document.createElement('strong'); heading.textContent = title; out.appendChild(heading);
+      if (text) { var detail = document.createElement('span'); detail.textContent = text; out.appendChild(detail); }
     }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var v = function (id) { return document.getElementById(id).value.trim(); };
-      var name = v('c-n'), email = v('c-e'), topic = v('c-t'), msg = v('c-m');
-      if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) { show('sent', 'Please fill in your name, a valid email and a message.'); return; }
-      var btn = form.querySelector('button[type=submit]');
-      btn.disabled = true; show('sent', 'Sending…');
+      var name = document.getElementById('c-n').value.trim();
+      var email = document.getElementById('c-e').value.trim();
+      var message = document.getElementById('c-m').value.trim();
 
-      function fail(text) {
-        btn.disabled = false;
-        var href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('[' + topic + '] from ' + name) +
-          '&body=' + encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
-        out.hidden = false; out.className = 'sent'; out.textContent = '';
-        var t = document.createElement('strong'); t.textContent = 'Message could not be sent. '; out.appendChild(t);
-        if (text) out.appendChild(document.createTextNode(text + ' '));
-        var a = document.createElement('a'); a.href = href; a.textContent = 'Open a draft to ' + CONTACT_EMAIL; out.appendChild(a);
-        out.appendChild(document.createTextNode('. Your email app will open; press Send there to deliver it.'));
+      if (!name || !/^\S+@\S+\.\S+$/.test(email) || !message) {
+        show('sent', 'Please fill in your name, a valid email and a message.');
+        return;
       }
+
+      var btn = form.querySelector('button[type="submit"]');
+      var originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      show('sent', 'Sending…');
+
+      var data = new FormData(form);
+      data.set('from_name', name);
+      data.set('page', location.href);
 
       var ctl = ('AbortController' in window) ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST', signal: ctl ? ctl.signal : undefined,
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: '[All In One Calculator] ' + topic + ' - from ' + name,
-          from_name: name, name: name, email: email, topic: topic, message: msg, page: location.href
-        })
-      }).then(function (r) { return r.json(); })
-        .then(function (j) {
-          clearTimeout(timer);
-          if (j && j.success) { btn.disabled = false; show('sent', 'Message submitted. Thank you!', 'We will reply to ' + email + ' within two working days.'); form.reset(); }
-          else { fail((j && j.message) ? String(j.message) : ''); }
-        })
-        .catch(function () { clearTimeout(timer); fail('Check your internet connection.'); });
+
+      fetch(form.action, {
+        method: 'POST',
+        signal: ctl ? ctl.signal : undefined,
+        headers: { 'Accept': 'application/json' },
+        body: data
+      }).then(function (response) {
+        return response.json().catch(function () { return { success: false, message: 'The server returned an invalid response.' }; });
+      }).then(function (result) {
+        clearTimeout(timer);
+        btn.disabled = false;
+        btn.textContent = originalText;
+
+        if (result && result.success) {
+          show('sent', 'Message sent successfully.', 'Thank you! We will reply to ' + email + ' soon.');
+          form.reset();
+        } else {
+          show('sent', 'Message could not be sent.', (result && result.message) ? ' ' + String(result.message) : ' Please try again.');
+        }
+      }).catch(function () {
+        clearTimeout(timer);
+        btn.disabled = false;
+        btn.textContent = originalText;
+        show('sent', 'Message could not be sent.', ' Please check your internet connection and try again.');
+      });
     });
+  }
+
+  /* canonical: one preferred URL for the current page on the deployed HTTPS domain */
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = location.origin + location.pathname;
   }
 })();

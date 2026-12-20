@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Contact | All In One Calculator</title>
-<meta name="description" content="Send a message to suggest a calculator, report a problem or ask about advertising.">
-<meta name="keywords" content="contact All In One Calculator, calculator suggestion, report a problem, advertising inquiry">
-<meta property="og:title" content="Contact | All In One Calculator">
-<meta property="og:description" content="Send a message to suggest a calculator, report a problem or ask about advertising.">
-<meta property="og:type" content="website">
+<title>Contact Us | Alinonecalculator | Free Online Calculators</title>
+<meta name="description" content="Contact Alinonecalculator for support, questions, or feedback. Get help with our free online calculators and enjoy a simple user experience.">
+<meta name="keywords" content="contact Alinonecalculator, calculator support, online calculator help, feedback, advertising inquiry">
+<meta property="og:title" content="Contact Us | Alinonecalculator | Free Online Calculators">
+<meta property="og:description" content="Contact Alinonecalculator for support, questions, or feedback. Get help with our free online calculators and enjoy a simple user experience.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -20,11 +19,13 @@
   <nav class="main" aria-label="Main"><a href="index.html">Calculators</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html" class="on" aria-current="page">Contact</a><button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme">Theme</button><a class="btn small cta-top" href="tools/grade.html">Try Grade Calculator</a></nav>
 </div></header>
 <main>
-<div class="wrap page"><div><p class="eyebrow">Contact</p><h1 style="margin-top:12px">Send a message.</h1><p class="hint" style="margin-top:12px">We reply within two working days. Email: <a href="mailto:alinakhan45610@gmail.com">alinakhan45610@gmail.com</a>.</p></div>
-<form class="form" id="contact-form" novalidate>
- <div class="two"><label for="c-n">Name<input id="c-n" required autocomplete="name"></label><label for="c-e">Email<input id="c-e" type="email" required autocomplete="email"></label></div>
- <label for="c-t">Topic<select id="c-t"><option>Suggest a calculator</option><option>Report a problem</option><option>Advertising</option><option>Something else</option></select></label>
- <label for="c-m">Message<textarea id="c-m" required></textarea></label>
+<div class="wrap page"><div><p class="eyebrow">Contact</p><h1 style="margin-top:12px">Send a message.</h1><p class="hint" style="margin-top:12px">We reply within two working days. Email: <a href="mailto:alinonecalculator@gmail.com">alinonecalculator@gmail.com</a>.</p></div>
+<form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+ <input type="hidden" name="access_key" value="60d1687a-de6d-484c-9e2e-4c0e13d2ff71">
+ <input type="hidden" name="subject" value="New contact form message - Alinonecalculator">
+ <div class="two"><label for="c-n">Name<input id="c-n" name="name" required autocomplete="name"></label><label for="c-e">Email<input id="c-e" name="email" type="email" required autocomplete="email"></label></div>
+ <label for="c-t">Topic<select id="c-t" name="topic"><option>Suggest a calculator</option><option>Report a problem</option><option>Advertising</option><option>Something else</option></select></label>
+ <label for="c-m">Message<textarea id="c-m" name="message" required></textarea></label>
  <button class="btn" type="submit">Send message</button><div id="contact-out" hidden></div>
 </form></div>
 </main>
