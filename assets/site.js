@@ -117,4 +117,29 @@
     }
     canonical.href = location.origin + location.pathname;
   }
+
+  /* site-wide brand icons (works on root, tool and blog pages) */
+  var siteScript = document.querySelector('script[src*="assets/site.js"]');
+  var faviconUrl = 'favicon.svg';
+  var manifestUrl = 'site.webmanifest';
+  if (siteScript) {
+    var scriptUrl = new URL(siteScript.getAttribute('src'), location.href);
+    var baseUrl = new URL('../', scriptUrl);
+    faviconUrl = new URL('favicon.svg', baseUrl).href;
+    manifestUrl = new URL('site.webmanifest', baseUrl).href;
+  }
+  function addIcon(rel, href, type, sizes) {
+    var existing = document.querySelector('link[rel="' + rel + '"]');
+    if (existing) existing.remove();
+    var link = document.createElement('link');
+    link.rel = rel;
+    link.href = href;
+    if (type) link.type = type;
+    if (sizes) link.sizes = sizes;
+    document.head.appendChild(link);
+  }
+  addIcon('icon', faviconUrl, 'image/svg+xml');
+  addIcon('shortcut icon', faviconUrl, 'image/svg+xml');
+  addIcon('apple-touch-icon', faviconUrl, 'image/svg+xml', '180x180');
+  addIcon('manifest', manifestUrl);
 })();

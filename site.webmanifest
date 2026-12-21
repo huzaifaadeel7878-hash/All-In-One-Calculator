@@ -1,0 +1,12 @@
+{
+  "name": "Alinonecalculator",
+  "short_name": "Calculator",
+  "description": "Free everyday calculators and unit converters.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e3e8d2",
+  "theme_color": "#2d4a1c",
+  "icons": [
+    { "src": "/assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
