@@ -8,7 +8,8 @@ Open `index.html` in a browser, or serve this folder with any local static serve
 
 ## Project map
 
-- `index.html`: home page and tool directory
+- `index.html`: home page and tool highlights
+- `calculator/index.html`: searchable directory of all calculators and converters (`/calculator/`)
 - `tools/`: calculator and converter pages
 - `blog.html` and `blog/`: guides and articles
 - `about.html`, `faq.html`, `contact.html`, `privacy.html`, `terms.html`, `404.html`: information and support pages
