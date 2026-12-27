@@ -1,4 +1,4 @@
-/* All In One Calculator: tool logic. Each tool page has <div id="tool" data-tool="..."> and this file fills it. */
+/* Al In One Calculator: tool logic. Each tool page has <div id="tool" data-tool="..."> and this file fills it. */
 const $=(s,r=document)=>r.querySelector(s);
 function h(tag,props,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props||{})){if(k==='class')e.className=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
 let _u=0;const uid=()=>'f'+(++_u);
