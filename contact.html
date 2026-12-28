@@ -12,6 +12,62 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <!-- ADSENSE: after approval, paste your AdSense script tag here (see README.md) -->
+<style>
+  /* upar wala purana circle hide */
+  .contact-hero::before, .contact-hero::after,
+  .contact-page::before, .contact-page::after { display: none !important; }
+
+  /* neeche 4 jude hue circles */
+  .circle-group { display: flex; justify-content: center; margin: 48px 0; pointer-events: none; }
+  .circle-group span {
+    width: clamp(80px, 18vw, 130px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(190, 211, 112, .4);
+    background: rgba(190, 211, 112, .07);
+    box-shadow: 0 0 30px rgba(190, 211, 112, .08);
+    animation: circle-float 5s ease-in-out infinite;
+  }
+  .circle-group span + span { margin-left: -28px; }
+  .circle-group span:nth-child(2) { background: rgba(190, 211, 112, .13); animation-delay: .4s; }
+  .circle-group span:nth-child(3) { background: rgba(190, 211, 112, .19); animation-delay: .8s; }
+  .circle-group span:nth-child(4) { background: rgba(190, 211, 112, .26); animation-delay: 1.2s; }
+  @keyframes circle-float { 50% { transform: translateY(-10px); } }
+  @media (prefers-reduced-motion: reduce) { .circle-group span { animation: none; } }
+
+  /* form ke right mein vertical circles */
+  .form-row { grid-column: 1 / -1; width: 100%; display: flex; align-items: center; gap: 24px; }
+  .form-row .contact-form { flex: 0 1 440px; min-width: 0; }
+  .form-row .circle-group { flex: 1; flex-direction: column; align-items: center; margin: 0; }
+  .form-row .circle-group span { width: clamp(60px, 10vw, 110px); flex: none; }
+  .form-row .circle-group span + span { margin: -22px 0 0; }
+  @media (max-width: 560px) { .form-row { flex-direction: column; } .form-row .contact-form { flex: none; width: 100%; } }
+
+  /* pyara support box */
+  .contact-page .contact-visual {
+    grid-column: 1 / -1; width: 100%; box-sizing: border-box; margin-top: 32px; padding: 32px 24px;
+    border-radius: 28px; border: 1px solid rgba(190,211,112,.25);
+    background: radial-gradient(circle at 50% 0, rgba(190,211,112,.16), rgba(190,211,112,.04) 65%);
+  }
+  .contact-page .support-status {
+    width: fit-content; margin: 20px auto; display: flex; align-items: center; gap: 10px;
+    padding: 10px 22px; border-radius: 999px;
+    border: 1px solid rgba(190,211,112,.3); background: rgba(190,211,112,.08);
+  }
+  .contact-page .support-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px; margin: 0; padding: 0; list-style: none;
+  }
+  .contact-page .support-steps li {
+    display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+    margin: 0; padding: 22px 12px; border-radius: 20px;
+    border: 1px solid rgba(190,211,112,.18); background: rgba(190,211,112,.05);
+    transition: transform .25s, border-color .25s;
+  }
+  .contact-page .support-steps li:hover { transform: translateY(-5px); border-color: rgba(190,211,112,.6); }
+  .contact-page .support-steps li.active { background: rgba(190,211,112,.14); }
+  .contact-page .support-steps li div { display: flex; flex-direction: column; gap: 4px; }
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -19,15 +75,54 @@
   <nav class="main" aria-label="Main"><a href="index.html">Calculators</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html" class="on" aria-current="page">Contact</a><button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme">Theme</button><a class="btn small cta-top" href="tools/grade.html">Try Grade Calculator</a></nav>
 </div></header>
 <main>
-<div class="wrap page"><div><p class="eyebrow">Contact</p><h1 style="margin-top:12px">Send a message.</h1><p class="hint" style="margin-top:12px">We reply within two working days. Email: <a href="mailto:alinonecalculator@gmail.com">alinonecalculator@gmail.com</a>.</p></div>
-<form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
- <input type="hidden" name="access_key" value="60d1687a-de6d-484c-9e2e-4c0e13d2ff71">
- <input type="hidden" name="subject" value="New contact form message - Alinonecalculator">
- <div class="two"><label for="c-n">Name<input id="c-n" name="name" required autocomplete="name"></label><label for="c-e">Email<input id="c-e" name="email" type="email" required autocomplete="email"></label></div>
- <label for="c-t">Topic<select id="c-t" name="topic"><option>Suggest a calculator</option><option>Report a problem</option><option>Advertising</option><option>Something else</option></select></label>
- <label for="c-m">Message<textarea id="c-m" name="message" required></textarea></label>
- <button class="btn" type="submit">Send message</button><div id="contact-out" hidden></div>
-</form></div>
+<div class="wrap page contact-page">
+  <section class="contact-hero">
+    <p class="eyebrow">Contact Us</p>
+    <h1>Let’s start a conversation.</h1>
+    <p>Have a question, a calculator request, or feedback for us? Share the details and our team will respond within two working days.</p>
+    <div class="contact-highlights" aria-label="Contact highlights"><span><i aria-hidden="true">✓</i> Quick response</span><span><i aria-hidden="true">✓</i> Secure form</span><span><i aria-hidden="true">✓</i> Friendly support</span></div>
+  </section>
+
+  <div class="contact-layout">
+    <aside class="contact-panel" aria-label="Contact information">
+      <div class="contact-panel-head"><span class="contact-symbol" aria-hidden="true">@</span><div><p class="eyebrow">Direct support</p><h2>How can we help?</h2></div></div>
+      <p class="contact-intro">Choose the topic that best matches your message so we can direct it to the right place.</p>
+      <a class="contact-detail" href="mailto:alinonecalculator@gmail.com"><span class="detail-icon" aria-hidden="true">✉</span><span><small>Email us</small><strong>alinonecalculator@gmail.com</strong></span></a>
+      <div class="contact-detail"><span class="detail-icon" aria-hidden="true">◷</span><span><small>Response time</small><strong>Within 2 working days</strong></span></div>
+      <div class="contact-detail"><span class="detail-icon" aria-hidden="true">◎</span><span><small>Available for</small><strong>Support, feedback &amp; partnerships</strong></span></div>
+    </aside>
+
+    <div class="form-row">
+    <form class="form contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <div class="form-heading"><p class="eyebrow">Send a message</p><h2>Tell us what you need.</h2></div>
+      <input type="hidden" name="access_key" value="60d1687a-de6d-484c-9e2e-4c0e13d2ff71">
+      <input type="hidden" name="subject" value="New contact form message - Alinonecalculator">
+      <div class="two"><label for="c-n">Name<input id="c-n" name="name" required autocomplete="name" placeholder="Your name"></label><label for="c-e">Email<input id="c-e" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label></div>
+      <label for="c-t">Topic<select id="c-t" name="topic"><option>Suggest a calculator</option><option>Report a problem</option><option>Advertising</option><option>Partnership</option><option>Something else</option></select></label>
+      <label for="c-m">Message<textarea id="c-m" name="message" required placeholder="Write your message here..."></textarea></label>
+      <button class="btn contact-submit" type="submit"><span>Send message</span><span aria-hidden="true">→</span></button><div id="contact-out" hidden></div>
+    </form>
+    <div class="circle-group" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <aside class="contact-visual" aria-label="Support process">
+      <div class="support-orbit" aria-hidden="true"><span class="orbit-ring"></span><span class="orbit-core">24h</span><span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span></div>
+      <div class="support-status"><span class="status-pulse"></span><div><small>Support status</small><strong>We’re ready to help</strong></div></div>
+      <ol class="support-steps">
+        <li class="active"><span>01</span><div><strong>Send</strong><small>Share your question</small></div></li>
+        <li><span>02</span><div><strong>Review</strong><small>Our team checks it</small></div></li>
+        <li><span>03</span><div><strong>Reply</strong><small>Within 2 working days</small></div></li>
+      </ol>
+    </aside>
+  </div>
+
+  <section class="contact-benefits" aria-label="Why contact us">
+    <article><span class="benefit-icon" aria-hidden="true">↗</span><div><small>01</small><h3>Quick response</h3><p>We reply within two working days.</p></div></article>
+    <article><span class="benefit-icon" aria-hidden="true">✓</span><div><small>02</small><h3>Secure form</h3><p>Your message is sent safely.</p></div></article>
+    <article><span class="benefit-icon" aria-hidden="true">✦</span><div><small>03</small><h3>Friendly support</h3><p>Helpful answers, without the jargon.</p></div></article>
+    <article><span class="benefit-icon" aria-hidden="true">◎</span><div><small>04</small><h3>Open to ideas</h3><p>Suggest calculators and partnerships.</p></div></article>
+  </section>
+</div>
 </main>
 <footer><div class="wrap">
   <div class="foot">
